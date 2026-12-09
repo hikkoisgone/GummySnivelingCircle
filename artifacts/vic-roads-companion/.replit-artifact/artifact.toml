@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "VicRoads Companion"
+description = "A mobile VicRoads companion that recreates the recorded dashboard, licence details, vehicle services, payments, profile, QR sharing, and admin editing flows."
+version = "1.0.0"
+id = "artifacts/vic-roads-companion"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 21273
+
+[services.development]
+run = "pnpm --filter @workspace/vic-roads-companion run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vic-roads-companion", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/vic-roads-companion", "run", "serve" ]
+
+[services.env]
+PORT = "21273"
+BASE_PATH = "/"
